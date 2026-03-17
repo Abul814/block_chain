@@ -1,0 +1,44 @@
+﻿
+
+  GarudaDeFi Protocol Tests
+    Token & Balances
+      Γ£ö Should assign the initial supply of GDT to the owner
+      Γ£ö Should successfully fund User1 with GDT and USDC
+    GarudaAMM (Swap & Liquidity)
+      Γ£ö Should allow a user to add liquidity and receive LP tokens
+      Γ£ö Should calculate expected output with 0.3% fee and allow swapping GDT for USDC
+    GarudaLending
+      Γ£ö Should allow user to deposit GDT as collateral
+      1) Should allow borrowing up to 80% LTV against collateral and failing above LTV
+      2) Should prevent borrowing without collateral
+    GarudaFarming (Yield)
+      3) Should allow staking LP tokens and viewing balance
+    GarudaOptimizer (AI Yield)
+      Γ£ö Should return a suggested pool with an APY
+    GarudaNFT (Rewards)
+      Γ£ö Should allow a user to claim an exclusive early adopter NFT exactly once
+
+
+  7 passing (2s)
+  3 failing
+
+  1) GarudaDeFi Protocol Tests
+       GarudaLending
+         Should allow borrowing up to 80% LTV against collateral and failing above LTV:
+     AssertionError: Expected transaction to be reverted with reason 'Cannot borrow beyond 80% LTV', but it reverted with reason 'Insufficient collateral'
+      at Context.<anonymous> (test\GarudaDeFi.test.cjs:127:7)
+
+  2) GarudaDeFi Protocol Tests
+       GarudaLending
+         Should prevent borrowing without collateral:
+     AssertionError: Expected transaction to be reverted with reason 'Deposits required to borrow', but it reverted with reason 'Insufficient collateral'
+      at Context.<anonymous> (test\GarudaDeFi.test.cjs:132:8)
+
+  3) GarudaDeFi Protocol Tests
+       GarudaFarming (Yield)
+         Should allow staking LP tokens and viewing balance:
+     TypeError: garudaAMM.connect(...).approve is not a function
+      at Context.<anonymous> (test\GarudaDeFi.test.cjs:147:38)
+
+
+
